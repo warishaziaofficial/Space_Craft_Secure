@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Vault | Secure Document Management</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="nebula"></div>
+
+  <header class="nav">
+    <div class="logo"><span class="logo-dot"></span> ORBIT VAULT</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#planets">Planets</a>
+      <a href="#about">Security</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO + AUTH -->
+    <section id="home" class="hero">
+      <div class="hero-text reveal">
+        <p class="tag">SECURE DOCUMENT MANAGEMENT</p>
+        <h1>Your documents,<br><span class="glow">safe among the stars.</span></h1>
+        <p class="sub">Every file is encrypted with its own key before it touches storage.
+          Only people you choose can open it, and every action leaves a tamper-proof trace.</p>
+        <div class="stats">
+          <div><b>AES-256</b><span>GCM encryption</span></div>
+          <div><b>RBAC+DAC</b><span>access control</span></div>
+          <div><b>HMAC</b><span>audit chain</span></div>
+        </div>
+      </div>
+
+      <!-- Login / Register card -->
+      <div class="card auth reveal" id="authCard">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register</button>
+          <span class="tab-bar"></span>
+        </div>
+
+        <form id="loginForm" class="form active" autocomplete="off">
+          <label>Username<input name="username" required placeholder="alice"></label>
+          <label>Password<input name="password" type="password" required placeholder="••••••••••"></label>
+          <button class="btn" type="submit">Launch</button>
+        </form>
+
+        <form id="registerForm" class="form" autocomplete="off">
+          <label>Username<input name="username" required placeholder="3-30 letters, digits, _"></label>
+          <label>Password<input name="password" type="password" required placeholder="min 10 characters"></label>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+
+        <p id="msg" class="msg"></p>
+      </div>
+
+      <!-- Dashboard (shown after login) -->
+      <div class="card dash" id="dashCard" hidden>
+        <p class="tag">MISSION CONTROL</p>
+        <h2>Welcome, <span id="who" class="glow"></span></h2>
+        <p class="sub">Role: <b id="role"></b></p>
+        <div class="placeholder">
+          Document upload, sharing and audit panels will appear here in Phase 2 and 3.
+        </div>
+        <button class="btn ghost" id="logoutBtn">Logout</button>
+      </div>
+    </section>
+
+    <!-- PLANETS -->
+    <section id="planets" class="section">
+      <h2 class="reveal">Explore the <span class="glow">Solar System</span></h2>
+      <p class="sub center reveal">Hover or tap a planet to learn something about it.</p>
+      <div class="planet-grid" id="planetGrid"></div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="about" class="section">
+      <h2 class="reveal">How we protect <span class="glow">every file</span></h2>
+      <div class="features">
+        <div class="card feat reveal"><h3>Envelope encryption</h3><p>Each document gets a random key. That key is wrapped by a master key kept outside the database.</p></div>
+        <div class="card feat reveal"><h3>Tamper detection</h3><p>Authenticated encryption plus a SHA-256 hash reveals any change made outside the app.</p></div>
+        <div class="card feat reveal"><h3>Least privilege</h3><p>Admins manage users and audits, but cannot read your confidential documents.</p></div>
+        <div class="card feat reveal"><h3>Audit chain</h3><p>Every log entry is linked to the previous one, so edits or deletions are detectable.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>CS3002 Information Security Project &middot; Orbit Vault</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
