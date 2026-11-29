@@ -35,7 +35,7 @@
       </div>
 
       <!-- Login / Register card -->
-      <div class="card auth reveal" id="authCard">
+      <div class="card auth" id="authCard">
         <div class="tabs">
           <button class="tab active" data-tab="login">Login</button>
           <button class="tab" data-tab="register">Register</button>
@@ -58,14 +58,37 @@
       </div>
 
       <!-- Dashboard (shown after login) -->
-      <div class="card dash" id="dashCard" hidden>
-        <p class="tag">MISSION CONTROL</p>
-        <h2>Welcome, <span id="who" class="glow"></span></h2>
-        <p class="sub">Role: <b id="role"></b></p>
-        <div class="placeholder">
-          Document upload, sharing and audit panels will appear here in Phase 2 and 3.
+      <div class="card dash wide" id="dashCard" hidden>
+        <div class="dash-head">
+          <div>
+            <p class="tag">MISSION CONTROL</p>
+            <h2>Welcome, <span id="who" class="glow"></span></h2>
+            <p class="sub">Role: <b id="role"></b></p>
+          </div>
+          <button class="btn ghost small" id="logoutBtn">Logout</button>
         </div>
-        <button class="btn ghost" id="logoutBtn">Logout</button>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" hidden>
+          <p><b>Drop a file here</b> or click to browse</p>
+          <small>Max 5 MB. Encrypted with AES-256-GCM before it is saved.</small>
+        </div>
+        <p id="vaultMsg" class="msg"></p>
+
+        <h3 class="h3">Your vault</h3>
+        <div id="docList" class="doc-list"></div>
+
+        <div id="adminPanel" hidden>
+          <h3 class="h3">Admin: audit log</h3>
+          <div class="admin-actions">
+            <button class="btn small" id="verifyChainBtn">Verify audit chain</button>
+            <button class="btn small ghost" id="refreshAuditBtn">Refresh</button>
+            <span id="chainStatus" class="chip"></span>
+          </div>
+          <div class="table-wrap"><table id="auditTable"></table></div>
+          <h3 class="h3">Users</h3>
+          <div class="table-wrap"><table id="userTable"></table></div>
+        </div>
       </div>
     </section>
 
@@ -90,6 +113,26 @@
 
   <footer>CS3002 Information Security Project &middot; Orbit Vault</footer>
 
+  <dialog id="shareDlg" class="dlg">
+    <h3>Share <span id="shareName" class="glow"></span></h3>
+    <form id="shareForm" class="form active" autocomplete="off">
+      <label>Username<input name="username" required placeholder="bob"></label>
+      <label>Role
+        <select name="role">
+          <option value="viewer">Viewer (read only)</option>
+          <option value="editor">Editor (read + replace file)</option>
+        </select>
+      </label>
+      <label>Expires after (hours, optional)<input name="hours" type="number" min="1" placeholder="empty = never expires"></label>
+      <button class="btn" type="submit">Share</button>
+    </form>
+    <p id="shareMsg" class="msg"></p>
+    <h4 class="h4">People with access</h4>
+    <div id="shareList"></div>
+    <button class="btn ghost" id="closeDlg" type="button">Close</button>
+  </dialog>
+
   <script src="/app.js"></script>
+  <script src="/vault.js"></script>
 </body>
 </html>

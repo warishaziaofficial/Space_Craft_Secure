@@ -54,7 +54,7 @@ router.get('/', (req, res) => {
     JOIN documents d ON d.id = p.document_id
     JOIN users u ON u.id = d.owner_id
     WHERE p.user_id = ? AND (p.expires_at IS NULL OR p.expires_at > ?)
-    ORDER BY created_at DESC`).all(req.user.id, req.user.id, Date.now());
+    ORDER BY 4 DESC`).all(req.user.id, req.user.id, Date.now());
   res.json(rows);
 });
 

@@ -127,8 +127,10 @@ function showDashboard(user) {
   document.getElementById('who').textContent = user.username;
   document.getElementById('role').textContent = user.role;
   authCard.hidden = true;
+  document.querySelector('.hero-text').hidden = true;
   dashCard.hidden = false;
   dashCard.style.animation = 'fadeUp .5s ease';
+  if (window.loadVault) window.loadVault(user);
 }
 
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -157,7 +159,7 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   await post('/api/auth/logout', {});
   dashCard.hidden = true;
   authCard.hidden = false;
+  document.querySelector('.hero-text').hidden = false;
 });
-
 // If already logged in (valid cookie), go straight to the dashboard
 fetch('/api/auth/me').then((r) => (r.ok ? r.json() : null)).then((u) => { if (u) showDashboard(u); });
